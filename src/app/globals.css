@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Design tokens. Each one is also a Tailwind class: bg-orange, text-ink, font-head. */
+@theme static {
+  --color-ink: #03200c; /* text, outlines */
+  --color-green: #204c39; /* intro, footer, dark panels */
+  --color-cream: #faf4df; /* page ground */
+  --color-cream-2: #f5eed6; /* cards, light text on green */
+  --color-orange: #e4572c; /* accent */
+  --color-yellow: #f4d64a; /* panels */
+  --color-lime: #b3f426; /* highlights */
+  --color-brown: #482825;
+  --color-coal: #0b110d;
+  --color-night: #111111; /* hero and loader */
+  --color-neon: #e8ff3a; /* small tags on night */
+
+  --font-head: var(--font-fira), "Arial Narrow", sans-serif;
+  --font-body: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-fraunces), Georgia, serif;
+
+  --ease-swift: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-glide: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-blink: blink 1.2s steps(1) infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+@import "../styles/base.css";
+@import "../styles/ui.css";
+@import "../styles/loader.css";
+@import "../styles/navbar.css";
+@import "../styles/hero.css";
+@import "../styles/services.css";

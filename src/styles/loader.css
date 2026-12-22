@@ -1,0 +1,52 @@
+/* Boot-sequence loader. Same black as the hero, so the hand-off is seamless. */
+@layer components {
+  /* Only shown when JavaScript runs (layout.tsx adds .js), so it can never trap a visitor. */
+  .loader { display: none; }
+  .js .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--color-night);
+    color: var(--color-cream-2);
+    /* safety net: if the app's scripts fail to load, step aside after 8s */
+    animation: loader-failsafe 0s 8s forwards;
+  }
+  @keyframes loader-failsafe {
+    to { visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .loader { display: none; }
+  }
+
+  .boot { display: flex; flex-direction: column; gap: 26px; width: min(420px, 86vw); }
+  .boot .wordmark { font-size: clamp(48px, 7vw, 80px); }
+
+  .boot-lines { display: grid; gap: 10px; font-size: 17px; font-weight: 500; }
+  .boot-lines li { display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(8px); }
+  .boot-lines i { color: var(--color-orange); font-style: normal; font-weight: 800; }
+  .boot-lines b {
+    margin-left: auto;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--color-lime);
+    color: var(--color-ink);
+    font: 800 12px/1 var(--font-head);
+    letter-spacing: 0.06em;
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  .boot-lines li:last-child { color: var(--color-neon); font-weight: 700; }
+  .boot-lines li:last-child b { background: var(--color-neon); }
+
+  .boot-bar { position: relative; height: 6px; border-radius: 6px; background: rgb(250 244 223 / 0.12); }
+  .boot-bar span { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--color-orange); }
+  .boot-bar em {
+    position: absolute;
+    top: 12px;
+    right: 0;
+    color: rgb(250 244 223 / 0.6);
+    font: 800 15px var(--font-head);
+  }
+}

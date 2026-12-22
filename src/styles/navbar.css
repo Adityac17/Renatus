@@ -1,0 +1,130 @@
+/* Transparent over the hero, cream bar after scrolling. State lives in data attributes set by Navbar.tsx. */
+@layer components {
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    border-bottom: 1px solid rgb(250 244 223 / 0.12);
+    color: var(--color-cream-2);
+    transition: transform 0.45s var(--ease-swift), background 0.35s, color 0.35s, border-color 0.35s;
+  }
+  .nav-in {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 92px;
+    transition: height 0.35s;
+  }
+  .nav-left { display: flex; align-items: center; gap: 28px; }
+  .nav-rule { width: 1px; height: 28px; background: rgb(250 244 223 / 0.15); }
+  .nav-links { display: flex; gap: 26px; font-size: 14px; font-weight: 500; text-transform: uppercase; }
+  .nav-links a { display: flex; align-items: center; gap: 6px; }
+  .nav-links a[aria-current]::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-orange);
+  }
+  .nav .wordmark { font-size: 34px; }
+  .nav-right { justify-self: end; }
+
+  .nav[data-hidden] { transform: translateY(-100%); }
+  .nav[data-solid] {
+    border-bottom: 2px solid var(--color-ink);
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+  .nav[data-solid] .nav-in { height: 72px; }
+  .nav[data-solid] .nav-rule { background: rgb(3 32 12 / 0.2); }
+  .nav[data-solid] .wordmark { font-size: 30px; }
+  .nav[data-solid] .btn { --btn-ring: var(--color-ink); }
+
+  /* Menu button: four dots that spin on hover and fold into an X when open */
+  .nav-dots {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid rgb(250 244 223 / 0.28);
+    border-radius: 50%;
+    background: rgb(250 244 223 / 0.04);
+    transition: background 0.35s, border-color 0.35s, color 0.35s, transform 0.35s;
+  }
+  .nav-dots i {
+    --x: 1;
+    --y: 1;
+    --spread: 5px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 4px;
+    background: currentColor;
+    transform: translate(calc(var(--x) * var(--spread)), calc(var(--y) * var(--spread)));
+    transition: transform 0.45s var(--ease-swift), width 0.45s var(--ease-swift), margin 0.45s var(--ease-swift);
+  }
+  .nav-dots i:nth-child(odd) { --x: -1; }
+  .nav-dots i:nth-child(-n + 2) { --y: -1; }
+  .nav[data-solid] .nav-dots { border-color: rgb(3 32 12 / 0.3); }
+  .nav-dots:hover {
+    border-color: var(--color-cream-2);
+    background: var(--color-cream-2);
+    color: var(--color-ink);
+    transform: rotate(90deg);
+  }
+  .nav[data-solid] .nav-dots:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .nav-dots:hover i { --spread: 7px; }
+  .nav-dots:hover i:is(:first-child, :last-child) { background: var(--color-orange); }
+  .nav .nav-dots[aria-expanded="true"] {
+    border-color: var(--color-orange);
+    background: var(--color-orange);
+    color: var(--color-cream);
+    transform: none;
+  }
+  .nav-dots[aria-expanded="true"] i {
+    width: 20px;
+    height: 3px;
+    margin: -1.5px 0 0 -10px;
+    background: currentColor !important;
+    transform: rotate(-45deg);
+  }
+  .nav-dots[aria-expanded="true"] i:is(:first-child, :last-child) { transform: rotate(45deg); }
+  .nav-dots:focus-visible { border-radius: 50%; outline-offset: 4px; }
+
+  .menu {
+    position: absolute;
+    top: 84px;
+    left: var(--gut);
+    width: min(560px, calc(100vw - 2 * var(--gut)));
+    padding: 22px 26px 26px;
+    border-radius: 14px;
+    background: var(--color-cream-2);
+    color: var(--color-ink);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.25);
+    clip-path: inset(0 0 100% 0 round 14px);
+    visibility: hidden;
+    transition: clip-path 0.55s var(--ease-swift), visibility 0s 0.55s;
+  }
+  .menu[data-open] {
+    clip-path: inset(0 0 0 0 round 14px);
+    visibility: visible;
+    transition: clip-path 0.55s var(--ease-swift);
+  }
+  .nav[data-solid] .menu { top: 68px; border: 2px solid var(--color-ink); }
+  .menu-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+  .menu-links a { font-family: var(--font-head); font-size: 30px; font-weight: 800; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .nav-links, .nav-rule { display: none; }
+    .nav-in { grid-template-columns: auto 1fr auto; }
+    .nav .wordmark { justify-self: center; }
+    .nav-right .btn-label { padding: 10px 18px 10px 14px; }
+  }
+}
