@@ -1,0 +1,122 @@
+/* Small shared pieces used by many sections. */
+@layer components {
+  .wrap {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: var(--gut);
+  }
+
+  .h1, .h2, .h4 {
+    font-family: var(--font-head);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .h1 { font-size: clamp(48px, 6.6vw, 96px); line-height: 0.86; letter-spacing: -0.025em; }
+  .h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1; letter-spacing: -0.02em; }
+  .h4 { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.05; letter-spacing: -0.01em; }
+
+  /* Letter roll: each character slides up to reveal its copy, which is a text-shadow. */
+  .roll {
+    display: inline-flex;
+    height: 1.3em;
+    overflow: hidden;
+    line-height: 1.3em;
+    vertical-align: middle;
+  }
+  .roll > span {
+    display: inline-block;
+    white-space: pre;
+    text-shadow: 0 1.3em 0 currentColor;
+    transition: transform 0.45s var(--ease-swift);
+    transition-delay: calc(var(--i) * 18ms);
+  }
+  a:hover .roll > span { transform: translateY(-1.3em); }
+
+  /* Button: slanted label + arrow block. Recolour it with the three --btn variables. */
+  .btn {
+    --btn-ring: var(--color-ink);
+    --btn-arrow: var(--color-orange);
+    display: inline-flex;
+    align-items: stretch;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--btn-ring);
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .btn-coal { --btn-ring: var(--color-coal); }
+  .btn-orange { --btn-ring: var(--color-orange); --btn-arrow: var(--color-green); }
+  .btn-label {
+    display: flex;
+    align-items: center;
+    margin-right: -6px;
+    padding: 12px 30px 12px 20px;
+    border-radius: 8px;
+    background: var(--color-cream-2);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+  }
+  .btn-arrow {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    padding-left: 6px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--btn-arrow);
+    color: var(--color-cream);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%);
+  }
+  .btn-arrow svg { width: 18px; }
+  .btn:hover .btn-arrow svg { animation: arrow-out 0.55s var(--ease-swift); }
+  @keyframes arrow-out {
+    0% { transform: none; }
+    45% { transform: translateX(160%); }
+    46% { transform: translateX(-160%); }
+    100% { transform: none; }
+  }
+
+  /* Wordmark: the last O is a face */
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-head);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+  }
+  .oface {
+    position: relative;
+    display: inline-block;
+    width: 0.62em;
+    height: 0.74em;
+    margin-left: 0.02em;
+    border-radius: 50%;
+    background: var(--color-orange);
+  }
+  .oface::before,
+  .oface::after {
+    content: "";
+    position: absolute;
+    top: 30%;
+    width: 0.12em;
+    height: 0.17em;
+    border-radius: 50%;
+    background: var(--color-cream);
+  }
+  .oface::before { left: 24%; }
+  .oface::after { right: 24%; }
+
+  /* Stepped pixel corners. Set --s for the step size. */
+  .pixel-corners {
+    --s: 6px;
+    clip-path: polygon(0 var(--s), var(--s) var(--s), var(--s) 0, calc(100% - var(--s)) 0, calc(100% - var(--s)) var(--s), 100% var(--s), 100% calc(100% - var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s)) 100%, var(--s) 100%, var(--s) calc(100% - var(--s)), 0 calc(100% - var(--s)));
+  }
+
+  /* Marquees stop while off screen */
+  .marquee-track[data-paused] { animation-play-state: paused; }
+
+  @keyframes bob {
+    50% { translate: 0 -10px; rotate: -2deg; }
+  }
+}

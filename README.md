@@ -1,1 +1,88 @@
-# Renatus
+# Wobbo site
+
+Next.js 16, React 19, Tailwind CSS 4, GSAP and Lenis.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
+```
+
+Add `?night` or `?day` to the address to preview the two heroes.
+
+## Where things are
+
+```
+src/
+  content/site.ts        every word, price, link and the brand name
+  app/
+    layout.tsx           fonts, metadata, smooth scroll, loader
+    page.tsx             the section order
+    actions.ts           newsletter sign-up (runs on the server)
+    robots.ts, sitemap.ts, icon.svg
+    globals.css          design tokens, then imports src/styles
+  components/
+    Loader.tsx, Navbar.tsx
+    sections/            one file or folder per section
+    motion/              reusable behaviour: Marquee, FillHeading, RevealGroup, ScrambleText, SmoothScroll
+    ui/                  Badge, ButtonLink, Roll, Wordmark
+    art/                 code-drawn posters, stickers and avatar
+  lib/                   GSAP setup, loader signal, night mode, SEO settings
+  styles/                CSS for the parts utilities can't express well
+```
+
+## Common changes
+
+| To do this | Change this |
+| --- | --- |
+| Rename the studio | `brand.name` in `content/site.ts`. The face only appears if the name ends in "o"; otherwise edit `ui/Wordmark.tsx`. `app/icon.svg` is separate. |
+| Change prices, services, projects or copy | `content/site.ts` |
+| Point the footer button at a booking page | `contact.bookingUrl` in `content/site.ts` |
+| Link a project card to its case study | `href` on that project in `content/site.ts` |
+| Add, remove or reorder a section | `app/page.tsx` |
+| Change a colour everywhere | `@theme` in `app/globals.css` |
+
+## How it works
+
+**Server and browser code.** Sections are Server Components, so their text is in the HTML before any
+JavaScript runs. Only the pieces that move or react are Client Components (`"use client"`).
+`Services.tsx` draws its stickers on the server and hands them to `ServiceList.tsx`, which keeps the
+artwork out of the JavaScript bundle.
+
+**Styling.** The tokens in `@theme` create both CSS variables and Tailwind classes, so `--color-orange`
+is also `bg-orange` and `text-orange`. Layout and type use Tailwind classes in the component. The loader,
+navbar, hero and services list keep plain CSS files because they rely on keyframes, clip-paths and many
+linked states. Those files sit in Tailwind's `components` layer, so a utility class always wins over them.
+
+**Page start.**
+1. A one-line script in `layout.tsx` adds `.js` to the page. The loader is only visible with that class,
+   so it can't trap a visitor when JavaScript is off. It also hides itself after 8 seconds if the app fails to load.
+2. `Loader.tsx` plays its timeline and calls `markSiteReady()`.
+3. `SmoothScroll.tsx` unlocks scrolling and `HeroStage.tsx` types the headline. Both wait through `onSiteReady()`.
+
+**Hero.** It is `position: sticky` inside the `#top` box, so the intro slides over it. `HeroStage.tsx`
+shrinks and dims it on the way, and adds `data-covered` once it is hidden, which pauses its star animations.
+
+**Night mode.** `useNightTime()` returns the visitor's local time from 8pm to 6am and `null` otherwise.
+The server always sends the day headline, and the swap happens behind the loader.
+
+**Marquee.** It prints its children twice and slides by half its width. Scroll speed changes the
+animation's `playbackRate`, and scrolling up reverses it.
+
+**Services card.** `useFollower()` moves the card 14% of the remaining distance each frame, tilts it with
+its speed, and stops the loop once it arrives.
+
+**Reduced motion.** Every GSAP effect checks `prefersReducedMotion()` first, and `base.css` switches off CSS animation.
+
+**Newsletter.** The form calls `subscribe()` on the server, which posts to `NEWSLETTER_WEBHOOK_URL`.
+Until that is set, the form tells visitors that nothing was saved. There is no spam protection yet.
+
+## Before launch
+
+- [ ] Real email, phone and booking link in `content/site.ts`. The site asks search engines not to index it
+      until the `.example` email is replaced.
+- [ ] Real social links, projects, prices and footer line in `content/site.ts`
+- [ ] `NEXT_PUBLIC_SITE_URL` and `NEWSLETTER_WEBHOOK_URL` in your host's settings (see `.env.example`)
+- [ ] A social preview image at `src/app/opengraph-image.png` (1200 x 630)
+- [ ] Terms and Privacy pages. The footer names them, but they are plain text.

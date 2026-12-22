@@ -1,0 +1,112 @@
+/* Big editorial rows with a preview card that follows the cursor (details sit inline on touch screens). */
+@layer components {
+  .svc-list { position: relative; border-top: 2px solid var(--color-ink); }
+  .svc-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr) auto 56px;
+    align-items: center;
+    gap: 18px;
+    padding: clamp(18px, 2.2vw, 30px) 4px;
+    border-bottom: 2px solid var(--color-ink);
+    transition: opacity 0.35s;
+  }
+  .svc-row:focus-visible { outline-offset: -4px; }
+  .svc-num { font-size: 15px; font-weight: 600; opacity: 0.55; }
+  .svc-name {
+    font-family: var(--font-head);
+    font-size: clamp(38px, 6.4vw, 96px);
+    font-weight: 800;
+    line-height: 0.92;
+    text-transform: uppercase;
+    transition: transform 0.45s var(--ease-swift), color 0.35s;
+  }
+  .svc-meta { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.6; }
+  .svc-arrow {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--color-ink);
+    border-radius: 50%;
+    transition: transform 0.45s var(--ease-swift), background 0.35s, color 0.35s, border-color 0.35s;
+  }
+  .svc-arrow svg { width: 20px; height: 20px; }
+  .svc-more { display: none; }
+
+  .svc-list[data-active] .svc-row:not([data-on]) { opacity: 0.35; }
+  @media (hover: hover) {
+    .svc-row[data-on] .svc-name { color: var(--color-orange); transform: translateX(22px); }
+    .svc-row[data-on] .svc-arrow {
+      border-color: var(--color-orange);
+      background: var(--color-orange);
+      color: var(--color-cream);
+      transform: rotate(45deg);
+    }
+  }
+
+  .peek {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: 300px;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.6);
+    transition: opacity 0.3s, transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .svc-list[data-active] .peek { opacity: 1; transform: scale(1); }
+  .peek-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    padding: 18px;
+    border: 2px solid var(--color-ink);
+    border-radius: 16px;
+    background: var(--tone);
+    box-shadow: 6px 6px 0 var(--color-ink);
+    color: var(--tone-ink);
+    clip-path: inset(0 0 100% 0 round 16px);
+    transition: clip-path 0.45s var(--ease-swift);
+  }
+  .peek-card[data-on] { clip-path: inset(0 0 0 0 round 16px); }
+  .peek-card p { margin: 10px 0 12px; font-size: 14px; line-height: 1.4; opacity: 0.9; }
+  .peek-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .peek-tags span {
+    padding: 4px 9px;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .peek-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1.5px solid currentColor;
+    font-size: 13px;
+  }
+  .peek-foot b { font: 800 20px var(--font-head); }
+
+  @media (hover: none), (max-width: 800px) {
+    .peek { display: none; }
+    .svc-row { grid-template-columns: 44px minmax(0, 1fr) 44px; row-gap: 8px; }
+    .svc-meta { display: none; }
+    .svc-arrow { width: 40px; height: 40px; }
+    .svc-more {
+      display: flex;
+      flex-direction: column;
+      grid-column: 2 / 4;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.4;
+      opacity: 0.8;
+    }
+    .svc-more b { color: var(--color-orange); font: 800 18px var(--font-head); }
+  }
+}
