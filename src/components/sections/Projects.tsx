@@ -17,14 +17,15 @@ export function Projects() {
               <Lines lines={work.title} />
             </h2>
           </div>
-          <ButtonLink label="See all work" href={work.allHref} />
+          {work.allHref && <ButtonLink label="See all work" href={work.allHref} />}
         </div>
 
         <RevealGroup className="grid gap-x-10 gap-y-12 min-[701px]:grid-cols-2">
           {work.projects.map((project) => {
             const Poster = posters[project.art];
+            const Card = project.href ? "a" : "div";
             return (
-              <a key={project.name} href={project.href} data-reveal className="group block">
+              <Card key={project.name} href={project.href} data-reveal className="group block">
                 <div className="relative aspect-[1/1.06] overflow-hidden rounded-lg" aria-hidden="true">
                   <div className="absolute inset-0 transition-transform duration-800 ease-glide group-hover:[transform:scale(1.05)]">
                     <Poster />
@@ -47,10 +48,11 @@ export function Projects() {
                     <ScrambleText text={project.name} />
                   </h3>
                   <span className="flex items-center gap-2 text-sm leading-[1.55] before:size-[5px] before:rounded-full before:bg-ink">
+                    {project.sample && "Sample · "}
                     {project.category}
                   </span>
                 </div>
-              </a>
+              </Card>
             );
           })}
         </RevealGroup>

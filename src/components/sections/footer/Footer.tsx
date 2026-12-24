@@ -54,7 +54,7 @@ export function Footer() {
                   {contact.email}
                 </a>
               </div>
-              <div className="grid grid-cols-3 gap-5 text-[15px]">
+              <div className="grid grid-flow-col auto-cols-fr gap-5 text-[15px]">
                 {footer.columns.map((column) => (
                   <div key={column.title}>
                     <h3 className="mb-3.5 text-xs leading-[1.55] font-medium tracking-[.04em] uppercase opacity-80">

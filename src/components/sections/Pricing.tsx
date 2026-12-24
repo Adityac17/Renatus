@@ -1,5 +1,5 @@
-import type { CSSProperties } from "react";
-import { pricing, type Plan } from "@/content/site";
+import { Fragment, type CSSProperties } from "react";
+import { pricing, serviceHref, services, type Plan } from "@/content/site";
 import { FillHeading } from "../motion/FillHeading";
 import { Badge } from "../ui/Badge";
 import { ButtonLink } from "../ui/ButtonLink";
@@ -22,6 +22,18 @@ export function Pricing() {
         <div className="mb-[clamp(36px,4vw,56px)] flex flex-col items-center gap-[18px] text-center">
           <Badge>{pricing.badge}</Badge>
           <FillHeading lines={pricing.title} />
+          <p className="max-w-[52ch] text-[17px]">
+            {pricing.note}{" "}
+            {services.items.map((service, i, all) => (
+              <Fragment key={service.slug}>
+                {i > 0 && (i === all.length - 1 ? " or " : ", ")}
+                <a href={serviceHref(service)} className="font-semibold underline underline-offset-4 hover:text-orange">
+                  {service.name}
+                </a>
+              </Fragment>
+            ))}
+            .
+          </p>
         </div>
         {/* The bottom padding gives earlier cards room to stay stuck while the last one lands. */}
         <div className="mx-auto max-w-[1080px] pt-10 pb-[90px]">

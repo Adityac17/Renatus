@@ -13,6 +13,8 @@
     /* safety net: if the app's scripts fail to load, step aside after 8s */
     animation: loader-failsafe 0s 8s forwards;
   }
+  /* Already played this session */
+  .js.booted .loader { display: none; }
   @keyframes loader-failsafe {
     to { visibility: hidden; }
   }

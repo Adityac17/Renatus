@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Fira_Sans_Condensed, Fraunces, Urbanist } from "next/font/google";
-import { Loader } from "@/components/Loader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { brand } from "@/content/site";
 import { isLaunchReady, siteUrl } from "@/lib/seo";
@@ -17,13 +16,19 @@ const fraunces = Fraunces({
   preload: false,
 });
 
-const title = `${brand.name} | ${brand.tagline}`;
+const title = `${brand.tagline} | ${brand.name}`;
+
+/**
+ * Runs before the first paint. .js marks that JavaScript works: without it the loader never shows,
+ * so it can't block the page. .booted skips the loader when it has played this session, or when the
+ * visitor followed a link to a section.
+ */
+const bootScript = `(function(c){c.add("js");try{if(location.hash||sessionStorage.getItem("booted"))c.add("booted")}catch(e){}})(document.documentElement.classList)`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${brand.name}` },
   description: brand.description,
-  alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: brand.name, title, description: brand.description, url: "/" },
   twitter: { card: "summary_large_image" },
   robots: { index: isLaunchReady, follow: true },
@@ -39,10 +44,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning // the script below adds a class before React starts
     >
       <body>
-        {/* Marks that JavaScript runs. Without it the loader never shows, so it can't block the page. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <SmoothScroll />
-        <Loader />
         {children}
       </body>
     </html>

@@ -11,7 +11,8 @@ type Props = {
 
 /**
  * An endless CSS loop. The children are printed twice and the track slides by half its width.
- * Scrolling speeds it up, scrolling back up reverses it, and it stops while off screen.
+ * Scrolling speeds it up but never turns it around, and it stops while off screen.
+ * It moves right to left. Add [animation-direction:reverse] for left to right.
  */
 export function Marquee({ children, className = "" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,21 +22,14 @@ export function Marquee({ children, className = "" }: Props) {
     const animation = track?.getAnimations()[0];
     if (!track || !animation || prefersReducedMotion()) return;
 
-    // Start many loops in: a reversed animation freezes when it reaches time zero.
-    const loop = Number(animation.effect?.getComputedTiming().duration);
-    animation.currentTime = loop * 1000;
-
-    let direction = 1;
     let settle: ReturnType<typeof setTimeout>;
     ScrollTrigger.create({
       start: 0,
       end: "max",
       onUpdate: (self) => {
-        const velocity = self.getVelocity();
-        if (Math.abs(velocity) > 20) direction = velocity > 0 ? 1 : -1;
-        animation.playbackRate = direction * (1 + Math.min(Math.abs(velocity) / 400, 5));
+        animation.playbackRate = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 5);
         clearTimeout(settle);
-        settle = setTimeout(() => (animation.playbackRate = direction), 150);
+        settle = setTimeout(() => (animation.playbackRate = 1), 150);
       },
     });
 

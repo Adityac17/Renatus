@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type ReactNode } from "react";
-import type { Service } from "@/content/site";
+import { serviceHref, type Service } from "@/content/site";
 
 type Props = { services: Service[]; stickers: ReactNode[] };
 
@@ -46,7 +46,7 @@ export function ServiceList({ services, stickers }: Props) {
       {services.map((service, i) => (
         <a
           key={service.name}
-          href="#contact"
+          href={serviceHref(service)}
           className="svc-row"
           data-on={active === i || undefined}
           onMouseEnter={(event) => {
