@@ -17,6 +17,7 @@ Add `?night` or `?day` to the address to preview the two heroes.
 src/
   content/site.ts        every price, link, the brand name and the home page copy
   content/service-pages.ts  copy for the four service pages
+  content/chat.ts        what the intern chat says, and how it picks an answer
   app/
     layout.tsx           fonts, metadata, smooth scroll, loader
     page.tsx             the home page's section order
@@ -45,6 +46,7 @@ src/
 | Edit a service page or add its real example | that service in `content/service-pages.ts` |
 | Link a project card to its case study | `href` on that project in `content/site.ts`. Remove `sample: true` once it is real. |
 | Swap in a real work shot | put the picture in `public/work`, then update its line in `workShots` in `content/site.ts` and remove `sample: true` |
+| Change what the chat says | the `answers` list in `content/chat.ts` |
 | Show social links | add them to `socials` in `content/site.ts` |
 | Add, remove or reorder a section | `app/page.tsx` |
 | Change a colour everywhere | `@theme` in `app/globals.css` |
@@ -81,6 +83,12 @@ It adds the stars' moon and a line under the headline. The headline itself never
 its speed, and stops the loop once it arrives.
 
 **Reduced motion.** Every GSAP effect checks `prefersReducedMotion()` first, and `base.css` switches off CSS animation.
+
+**Intern chat.** `ChatWindow.tsx` keeps the messages and calls `answer()` in `content/chat.ts`. That counts how many
+words of the question match each written answer, times the answer's weight, and the highest score wins. No match means
+it says so and points to the contact address. "Which plan fits me?" starts a two-question flow, remembered in `step`.
+Prices and timelines are read from `site.ts`. It is not an AI and nothing typed leaves the browser. To connect n8n
+later, call it from a server route with a limit per visitor, never from the browser: a webhook address in browser code is public.
 
 **Newsletter.** The form calls `subscribe()` on the server, which posts to `NEWSLETTER_WEBHOOK_URL`.
 Until that is set, the form tells visitors that nothing was saved. There is no spam protection yet.

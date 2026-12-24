@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Loader } from "@/components/Loader";
 import { Navbar } from "@/components/Navbar";
 import { About } from "@/components/sections/About";
+import { Chat } from "@/components/sections/chat/Chat";
 import { Footer } from "@/components/sections/footer/Footer";
 import { Hero } from "@/components/sections/hero/Hero";
 import { Intro } from "@/components/sections/Intro";
@@ -42,6 +43,7 @@ export default function Home() {
         <Projects />
         <Services />
         <Pricing />
+        <Chat />
         <About />
       </main>
       <Footer />

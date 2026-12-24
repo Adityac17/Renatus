@@ -1,0 +1,192 @@
+@layer components {
+  .chat {
+    display: flex;
+    flex-direction: column;
+    height: min(640px, 86svh);
+    overflow: hidden;
+    border: 2px solid var(--color-ink);
+    border-radius: 16px;
+    background: var(--color-cream-2);
+    box-shadow: 8px 8px 0 var(--color-green);
+  }
+
+  .chat-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--color-green);
+    color: var(--color-cream-2);
+  }
+  .chat-top .oface { flex: none; margin: 0; font-size: 46px; }
+  .chat-top b {
+    display: block;
+    font: 800 21px/1.1 var(--font-head);
+    text-transform: uppercase;
+  }
+  .chat-top small { font-size: 14px; }
+  .chat-top button {
+    flex: none;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 14px;
+    border: 1.5px solid rgb(250 244 223 / 0.35);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chat-top button:hover { background: var(--color-cream-2); color: var(--color-ink); }
+
+  /* Messages */
+  .chat-log {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    padding: 20px 18px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(3 32 12 / 0.35) transparent;
+  }
+  .chat-log:focus-visible { outline-offset: -4px; }
+  .chat-log > * { flex: none; }
+  .chat-log > :first-child { margin-top: auto; } /* a short chat sits next to the suggestions */
+  .chat-turn { display: grid; gap: 10px; justify-items: start; }
+  .chat-turn.from-visitor { justify-items: end; }
+  .chat-bubble {
+    max-width: 84%;
+    padding: 11px 15px;
+    border: 1.5px solid rgb(3 32 12 / 0.18);
+    border-radius: 14px 14px 14px 4px;
+    background: var(--color-cream);
+    line-height: 1.42;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    animation: chat-in 0.35s var(--ease-spring);
+  }
+  .from-visitor .chat-bubble {
+    border: 0;
+    border-radius: 14px 14px 4px;
+    background: var(--color-lime);
+    font-weight: 600;
+  }
+  .chat-bubble a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  @keyframes chat-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  }
+
+  .chat-dots { display: flex; gap: 6px; align-self: flex-start; padding: 16px; }
+  .chat-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-orange);
+    animation: chat-dot 1s infinite;
+  }
+  .chat-dots i:nth-child(2) { animation-delay: 0.15s; }
+  .chat-dots i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes chat-dot {
+    40% { transform: translateY(-6px); }
+    80% { transform: none; }
+  }
+
+  /* The price ticket the intern hands over */
+  .chat-ticket {
+    width: min(340px, 92%);
+    overflow: hidden;
+    border: 2px solid var(--color-ink);
+    border-radius: 12px;
+    background: var(--color-yellow);
+    animation: chat-in 0.4s var(--ease-spring);
+  }
+  .chat-ticket div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .chat-ticket b { font: 800 22px/1 var(--font-head); text-transform: uppercase; }
+  .chat-ticket strong { font: 800 25px/1 var(--font-head); white-space: nowrap; }
+  .chat-ticket ul { display: grid; gap: 3px; padding: 0 16px 12px; font-size: 15px; }
+  .chat-ticket li::before { content: "+ "; }
+  .chat-ticket a {
+    display: block;
+    padding: 11px 16px;
+    border-top: 2px dashed var(--color-ink);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .chat-ticket a:hover { background: var(--color-ink); color: var(--color-cream-2); }
+
+  /* Suggestions and input */
+  .chat-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 18px 14px; }
+  .chat-chips button {
+    min-height: 44px;
+    padding: 8px 15px;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .chat-chips button:hover { background: var(--color-yellow); transform: translateY(-2px); }
+  .chat-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px;
+    gap: 10px;
+    padding: 12px 14px;
+    border-top: 2px solid var(--color-ink);
+    background: var(--color-cream);
+  }
+  .chat-form input { height: 50px; padding: 0 14px; border-radius: 8px; font-weight: 500; }
+  .chat-form input::placeholder { color: rgb(3 32 12 / 0.65); }
+  .chat-form button {
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--color-orange);
+    transition: background 0.2s;
+  }
+  .chat-form button:hover { background: var(--color-ink); color: var(--color-cream-2); }
+  .chat-form svg { width: 20px; }
+
+  /* The big face beside the chat. It squints while the intern types. */
+  .chat-face { display: none; width: fit-content; margin-top: 34px; font-size: clamp(150px, 17vw, 250px); line-height: 1; }
+  .chat-face .oface { display: block; margin: 0; transform: rotate(-6deg); box-shadow: 0.035em 0.035em 0 var(--color-ink); }
+  .chat-face .oface::before,
+  .chat-face .oface::after { transform: translate(var(--eye-x, 0), var(--eye-y, 0)); transition: transform 0.15s ease-out; }
+  #ask:has(.chat[data-typing]) .chat-face .oface::before,
+  #ask:has(.chat[data-typing]) .chat-face .oface::after { top: 37%; height: 0.05em; }
+
+  .chat-shortcut {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 20px 0 10px;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    background: var(--color-cream-2);
+    font-weight: 700;
+    box-shadow: 4px 4px 0 var(--color-ink);
+    transition: transform 0.4s var(--ease-swift), visibility 0.4s;
+  }
+  .chat-shortcut .oface { margin: 0; font-size: 46px; }
+  .chat-shortcut:hover { background: var(--color-lime); }
+  .chat-shortcut[data-hidden] { transform: translateY(90px); visibility: hidden; }
+
+  @media (min-width: 901px) {
+    .chat-face { display: block; }
+  }
+  @media (max-width: 700px) {
+    .chat { height: min(600px, 82svh); box-shadow: 5px 5px 0 var(--color-green); }
+    .chat-shortcut { right: 14px; bottom: 14px; }
+  }
+}
