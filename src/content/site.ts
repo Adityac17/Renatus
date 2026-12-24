@@ -240,3 +240,13 @@ export const footer = {
   ],
   legal: `© 2026 ${name}. Sample brand and content for a layout study.`,
 };
+
+/** The form in the footer. Each message carries one of these purposes. */
+export const contactForm = {
+  title: "Contact me",
+  purposeLabel: "What's it about?",
+  purposes: [...services.items.map((service) => service.name), "Something else"],
+  detailsLabel: "Anything I should know?",
+  detailsPlaceholder: "What eats most of your week?",
+  submit: "Send message",
+};

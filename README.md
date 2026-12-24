@@ -23,7 +23,7 @@ src/
     page.tsx             the home page's section order
     services/            one small page file per service; an unknown address is a real 404
     opengraph-image.tsx  the picture shown when a link is shared
-    actions.ts           newsletter sign-up (runs on the server)
+    actions.ts           contact form (runs on the server)
     robots.ts, sitemap.ts, icon.svg
     globals.css          design tokens, then imports src/styles
   components/
@@ -47,6 +47,7 @@ src/
 | Link a project card to its case study | `href` on that project in `content/site.ts`. Remove `sample: true` once it is real. |
 | Swap in a real work shot | put the picture in `public/work`, then update its line in `workShots` in `content/site.ts` and remove `sample: true` |
 | Change what the chat says | the `answers` list in `content/chat.ts` |
+| Change the contact form's wording or options | `contactForm` in `content/site.ts` |
 | Show social links | add them to `socials` in `content/site.ts` |
 | Add, remove or reorder a section | `app/page.tsx` |
 | Change a colour everywhere | `@theme` in `app/globals.css` |
@@ -90,13 +91,14 @@ it says so and points to the contact address. "Which plan fits me?" starts a two
 Prices and timelines are read from `site.ts`. It is not an AI and nothing typed leaves the browser. To connect n8n
 later, call it from a server route with a limit per visitor, never from the browser: a webhook address in browser code is public.
 
-**Newsletter.** The form calls `subscribe()` on the server, which posts to `NEWSLETTER_WEBHOOK_URL`.
-Until that is set, the form tells visitors that nothing was saved. There is no spam protection yet.
+**Contact form.** The footer form calls `sendContact()` on the server, which checks the fields and posts
+`{ name, email, purpose, details }` to `CONTACT_WEBHOOK_URL`. Until that is set, the form tells visitors that nothing was sent.
+A hidden field catches simple bots. There is no limit per visitor yet.
 
 ## Before launch
 
 - [ ] Real email, phone and booking link in `content/site.ts`
 - [ ] Real social links, projects, prices and footer line in `content/site.ts`, and a check of every answer in `content/service-pages.ts`
-- [ ] `NEXT_PUBLIC_SITE_URL` and `NEWSLETTER_WEBHOOK_URL` in your host's settings (see `.env.example`)
+- [ ] `NEXT_PUBLIC_SITE_URL` and `CONTACT_WEBHOOK_URL` in your host's settings (see `.env.example`)
 - [ ] Terms and Privacy pages. The footer names them, but they are plain text.
 - [ ] Last: `SITE_LIVE=true` in your host's settings, then rebuild. Until then search engines are asked not to index the site.
