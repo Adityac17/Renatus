@@ -88,18 +88,19 @@ export type WorkShot = {
   src: string;
   width: number;
   height: number;
-  /** A drawn stand-in. The "Sample pictures" line shows until no shot has this. */
-  sample?: boolean;
 };
+
+/** Shown under the strip. Empty it only when every picture is client work. */
+export const workShotsNote = "Our own builds and samples, not client work.";
 
 /** Keep at least five, so the strip always fills a wide screen. */
 export const workShots: WorkShot[] = [
-  { name: "n8n workflow", src: "/work/n8n-workflow.webp", width: 1260, height: 840, sample: true },
-  { name: "Short clip", src: "/work/short-clip.webp", width: 521, height: 840, sample: true },
-  { name: "Website build", src: "/work/website-build.webp", width: 1176, height: 840, sample: true },
-  { name: "UGC video", src: "/work/ugc-video.webp", width: 521, height: 840, sample: true },
-  { name: "Results dashboard", src: "/work/results-dashboard.webp", width: 1092, height: 840, sample: true },
-  { name: "Chat agent", src: "/work/chat-agent.webp", width: 605, height: 840, sample: true },
+  { name: "n8n workflow", src: "/work/n8n-workflow.webp", width: 1260, height: 840 }, // drawn: swap for a real screenshot
+  { name: "Short clip", src: "/work/short-clip.webp", width: 521, height: 840 }, // drawn: swap for a real still
+  { name: "Website build", src: "/work/website-hvac.webp", width: 1344, height: 840 },
+  { name: "UGC video", src: "/work/ugc-video.webp", width: 521, height: 840 }, // drawn: swap for a real still
+  { name: "Dashboard design", src: "/work/pages/second-call-dashboard.webp", width: 2000, height: 1306 },
+  { name: "Website chat", src: "/work/website-chat.webp", width: 672, height: 840 },
 ];
 
 export const work = {

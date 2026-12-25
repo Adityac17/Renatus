@@ -47,7 +47,7 @@ src/
 | Point the footer button at a booking page | `contact.bookingUrl` in `content/site.ts` |
 | Edit a service page or add its real example | that service in `content/service-pages.ts` |
 | Add or change a sample | `content/samples.ts`, with its pictures in `public/work/pages`. `homeSamples` picks the four under the flagship on the home page. |
-| Swap in a real work shot | put the picture in `public/work`, then update its line in `workShots` in `content/site.ts` and remove `sample: true` |
+| Swap in a real work shot | put the picture in `public/work`, then update its line in `workShots` in `content/site.ts`. The line under the strip is `workShotsNote` |
 | Change what the chat says | the `answers` list in `content/chat.ts` |
 | Change the contact form's wording or options | `contactForm` in `content/site.ts` |
 | Show social links | add them to `socials` in `content/site.ts` |

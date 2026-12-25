@@ -158,22 +158,23 @@ const medSpa = landingPage({
 });
 
 const dashboard: Sample = {
-  slug: "booked-again-dashboard",
-  name: "Booked Again dashboard",
+  slug: "second-call-dashboard",
+  name: "Second Call dashboard",
   category: "Design concept",
-  line: "A dashboard design for win-back campaigns, showing jobs booked, revenue, reply rate and AI replies waiting for approval.",
+  line: "A dashboard design for win-back campaigns, showing jobs booked, quotes won back and AI replies waiting for approval.",
   description:
-    "A home service owner sees at a glance what a win-back campaign brought in. The screen covers jobs booked from past customers, booked revenue, reply rate, quotes recovered, a campaign health gauge, and AI replies that need the owner's approval.",
+    "A home service owner sees at a glance what a win-back campaign brought in: jobs booked from past customers, what they are worth, and how many people opened, replied and booked. AI drafts the replies, and nothing goes out until the owner sends it.",
   features: [
-    "Four headline numbers, each with its change",
-    "Campaign health gauge out of 100",
-    "AI replies that wait for the owner's approval",
+    "One headline number, with the steps from email to booked job under it",
+    "AI replies the owner can edit or send",
+    "Jobs booked per week",
+    "Old quotes won back, with the value of each",
   ],
   shot: {
-    src: "/work/pages/booked-again-dashboard.webp",
+    src: "/work/pages/second-call-dashboard.webp",
     width: 2000,
-    height: 1500,
-    alt: "Booked Again dashboard design with sample figures for jobs booked, booked revenue, reply rate and quotes recovered, and a campaign health gauge.",
+    height: 1306,
+    alt: "Second Call dashboard design for Demo HVAC Co, with sample figures: 12 jobs booked from past customers, two AI replies waiting for approval, jobs booked per week and $18,400 of old quotes won back.",
   },
   tone: "#b3f426",
   caption: "Design concept, sample data.",
