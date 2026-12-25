@@ -17,10 +17,12 @@ Add `?night` or `?day` to the address to preview the two heroes.
 src/
   content/site.ts        every price, link, the brand name and the home page copy
   content/service-pages.ts  copy for the four service pages
+  content/samples.ts     the six sample landing pages and the dashboard design
   content/chat.ts        what the intern chat says, and how it picks an answer
   app/
     layout.tsx           fonts, metadata, smooth scroll, loader
     page.tsx             the home page's section order
+    work/page.tsx        every sample, with details
     services/            one small page file per service; an unknown address is a real 404
     opengraph-image.tsx  the picture shown when a link is shared
     actions.ts           contact form (runs on the server)
@@ -31,7 +33,7 @@ src/
     sections/            one file or folder per section
     motion/              reusable behaviour: Marquee, FillHeading, RevealGroup, ScrambleText, SmoothScroll
     ui/                  Badge, ButtonLink, Roll, Wordmark
-    art/                 code-drawn project art, stickers and avatar
+    art/                 code-drawn stickers and avatar
   lib/                   GSAP setup, loader signal, night mode, SEO settings
   styles/                CSS for the parts utilities can't express well
 ```
@@ -41,10 +43,10 @@ src/
 | To do this | Change this |
 | --- | --- |
 | Rename the studio | `brand.name` in `content/site.ts`. The face only appears if the name ends in "o"; otherwise edit `ui/Wordmark.tsx`. `app/icon.svg` is separate. |
-| Change prices, services, projects or copy | `content/site.ts` |
+| Change prices, services or copy | `content/site.ts` |
 | Point the footer button at a booking page | `contact.bookingUrl` in `content/site.ts` |
 | Edit a service page or add its real example | that service in `content/service-pages.ts` |
-| Link a project card to its case study | `href` on that project in `content/site.ts`. Remove `sample: true` once it is real. |
+| Add or change a sample | `content/samples.ts`, with its pictures in `public/work/pages`. `homeSamples` picks the four under the flagship on the home page. |
 | Swap in a real work shot | put the picture in `public/work`, then update its line in `workShots` in `content/site.ts` and remove `sample: true` |
 | Change what the chat says | the `answers` list in `content/chat.ts` |
 | Change the contact form's wording or options | `contactForm` in `content/site.ts` |
@@ -98,7 +100,7 @@ A hidden field catches simple bots. There is no limit per visitor yet.
 ## Before launch
 
 - [ ] Real email, phone and booking link in `content/site.ts`
-- [ ] Real social links, projects, prices and footer line in `content/site.ts`, and a check of every answer in `content/service-pages.ts`
+- [ ] Real social links, prices and footer line in `content/site.ts`, and a check of every answer in `content/service-pages.ts`
 - [ ] `NEXT_PUBLIC_SITE_URL` and `CONTACT_WEBHOOK_URL` in your host's settings (see `.env.example`)
 - [ ] Terms and Privacy pages. The footer names them, but they are plain text.
 - [ ] Last: `SITE_LIVE=true` in your host's settings, then rebuild. Until then search engines are asked not to index the site.
