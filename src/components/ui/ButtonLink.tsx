@@ -1,11 +1,16 @@
 import { Roll } from "./Roll";
 
-type Props = { label: string; href: string; className?: string };
+type Props = { label: string; href: string; className?: string; newTab?: boolean };
 
 /** `className` accepts btn-coal or btn-orange, plus any layout classes. */
-export function ButtonLink({ label, href, className = "" }: Props) {
+export function ButtonLink({ label, href, className = "", newTab }: Props) {
   return (
-    <a href={href} aria-label={label} className={`btn ${className}`}>
+    <a
+      href={href}
+      aria-label={newTab ? `${label} (opens in a new tab)` : label}
+      className={`btn ${className}`}
+      {...(newTab && { target: "_blank", rel: "noopener" })}
+    >
       <span className="btn-label">
         <Roll text={label} />
       </span>

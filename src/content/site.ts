@@ -47,6 +47,7 @@ export const nav = {
   cta: { label: "Say hello", href: "#contact" },
   homeHref: links.home.href,
   pricingHref: links.pricing.href,
+  workHref: "/work",
 };
 
 export const loader = {
@@ -87,45 +88,35 @@ export type WorkShot = {
   src: string;
   width: number;
   height: number;
-  /** A drawn stand-in. The "Sample pictures" line shows until no shot has this. */
-  sample?: boolean;
 };
+
+/** Shown under the strip. Empty it only when every picture is client work. */
+export const workShotsNote = "Our own builds and samples, not client work.";
 
 /** Keep at least five, so the strip always fills a wide screen. */
 export const workShots: WorkShot[] = [
-  { name: "n8n workflow", src: "/work/n8n-workflow.webp", width: 1260, height: 840, sample: true },
-  { name: "Short clip", src: "/work/short-clip.webp", width: 521, height: 840, sample: true },
-  { name: "Website build", src: "/work/website-build.webp", width: 1176, height: 840, sample: true },
-  { name: "UGC video", src: "/work/ugc-video.webp", width: 521, height: 840, sample: true },
-  { name: "Results dashboard", src: "/work/results-dashboard.webp", width: 1092, height: 840, sample: true },
-  { name: "Chat agent", src: "/work/chat-agent.webp", width: 605, height: 840, sample: true },
+  { name: "n8n workflow", src: "/work/n8n-workflow.webp", width: 1260, height: 840 }, // drawn: swap for a real screenshot
+  { name: "Short clip", src: "/work/short-clip.webp", width: 521, height: 840 }, // drawn: swap for a real still
+  { name: "Website build", src: "/work/website-hvac.webp", width: 1344, height: 840 },
+  { name: "UGC video", src: "/work/ugc-video.webp", width: 521, height: 840 }, // drawn: swap for a real still
+  { name: "Dashboard design", src: "/work/pages/second-call-dashboard.webp", width: 2000, height: 1306 },
+  { name: "Website chat", src: "/work/website-chat.webp", width: 672, height: 840 },
 ];
 
-export type Project = {
-  name: string;
-  category: string;
-  /** Text drawn over the artwork. */
-  logo: string;
-  logoItalic?: boolean;
-  art: "peach" | "rings" | "soft" | "bolt";
-  color: string;
-  /** The case study page. Without it the card is not a link. */
-  href?: string;
-  /** Puts a "Sample" label on the card. Remove it once the project is real. */
-  sample?: boolean;
+export const work = {
+  badge: "Sample work",
+  title: ["Less busywork.", `More ${name}.`],
+  note: "The businesses are fictional, and every price and number is a sample.",
 };
 
-export const work = {
-  badge: "Featured work",
-  title: ["Less busywork.", `More ${name}.`],
-  /** Set this to the page that lists every project. The button is hidden until then. */
-  allHref: "",
-  projects: [
-    { name: "Inbox Autopilot", category: "n8n automation", logo: "inbox/pilot", art: "peach", color: "#e4572c", sample: true },
-    { name: "Clinic Booking Agent", category: "AI agent", logo: "BookBot", art: "rings", color: "#1d2a5a", sample: true },
-    { name: "Lead Engine", category: "Lead generation", logo: "Lead Engine", logoItalic: true, art: "soft", color: "#8a9a3a", sample: true },
-    { name: "Clip Factory", category: "Clipping & UGC", logo: "CLIP FACTORY", art: "bolt", color: "#7b2fbe", sample: true },
-  ] satisfies Project[] as Project[],
+/** The page that lists every sample. The pieces themselves are in samples.ts. */
+export const workPage = {
+  h1: "Sample work",
+  metaTitle: "Sample Landing Pages and Dashboard Design",
+  metaDescription:
+    "Six sample landing pages for home services, dental and med spa businesses, and one dashboard design. The businesses are fictional.",
+  lead: "Six landing pages you can open and try, and one dashboard design. The businesses are fictional, and every price and number is a sample.",
+  stack: "All six pages are plain HTML and CSS with a little JavaScript, and work on desktop, tablet and phone.",
 };
 
 export type Service = {

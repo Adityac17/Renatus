@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { workShots } from "@/content/site";
+import { workShots, workShotsNote } from "@/content/site";
 import { Marquee } from "../motion/Marquee";
 
 /** Proof of work. It slides right to left, opposite to the tools strip above it. */
@@ -20,9 +20,7 @@ export function WorkStrip() {
           </figure>
         ))}
       </Marquee>
-      {workShots.some((shot) => shot.sample) && (
-        <p className="wrap mt-4 text-sm text-ink/75">Sample pictures, not client work.</p>
-      )}
+      {workShotsNote && <p className="wrap mt-4 text-sm text-ink/75">{workShotsNote}</p>}
     </section>
   );
 }
