@@ -165,18 +165,18 @@ const dashboard: Sample = {
   description:
     "A home service owner sees at a glance what a win-back campaign brought in: jobs booked from past customers, what they are worth, and how many people opened, replied and booked. AI drafts the replies, and nothing goes out until the owner sends it.",
   features: [
-    "One headline number, with the steps from email to booked job under it",
+    "One headline number, with every booked job stacked by week",
     "AI replies the owner can edit or send",
-    "Jobs booked per week",
+    "The steps from email sent to booked job",
     "Old quotes won back, with the value of each",
   ],
   shot: {
     src: "/work/pages/second-call-dashboard.webp",
     width: 2000,
     height: 1306,
-    alt: "Second Call dashboard design for Demo HVAC Co, with sample figures: 12 jobs booked from past customers, two AI replies waiting for approval, jobs booked per week and $18,400 of old quotes won back.",
+    alt: "Second Call dashboard design for Demo HVAC Co, with sample figures: 12 jobs booked from past customers, three AI replies waiting for approval, jobs booked per week and $18,400 of old quotes won back.",
   },
-  tone: "#b3f426",
+  tone: "#204c39",
   caption: "Design concept, sample data.",
 };
 
