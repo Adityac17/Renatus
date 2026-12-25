@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { brand, contact, nav } from "@/content/site";
 import { ButtonLink } from "./ui/ButtonLink";
+import { MenuClock } from "./ui/MenuClock";
 import { RollLink } from "./ui/RollLink";
 import { Wordmark } from "./ui/Wordmark";
 
@@ -44,19 +45,7 @@ export function Navbar({ solid: alwaysSolid = false }: { solid?: boolean }) {
     >
       <div className="wrap nav-in">
         <div className="nav-left">
-          <button
-            type="button"
-            className="nav-dots"
-            aria-expanded={open}
-            aria-controls="menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!open)}
-          >
-            <i />
-            <i />
-            <i />
-            <i />
-          </button>
+          <MenuClock open={open} onToggle={() => setOpen(!open)} />
           <span className="nav-rule" />
           <div className="nav-links">
             {nav.bar.map((link) => (
