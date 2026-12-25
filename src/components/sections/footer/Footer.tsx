@@ -4,8 +4,8 @@ import { FillHeading } from "../../motion/FillHeading";
 import { Badge } from "../../ui/Badge";
 import { ButtonLink } from "../../ui/ButtonLink";
 import { RollLink } from "../../ui/RollLink";
+import { ContactForm } from "./ContactForm";
 import { GiantWordmark } from "./GiantWordmark";
-import { NewsletterForm } from "./NewsletterForm";
 
 const row =
   "grid gap-10 px-[clamp(20px,2.4vw,40px)] py-[clamp(28px,3vw,44px)] min-[801px]:grid-cols-2";
@@ -38,7 +38,7 @@ export function Footer() {
                 </div>
               </div>
             </div>
-            <NewsletterForm />
+            <ContactForm />
           </div>
 
           <div className="relative flex min-h-[clamp(260px,25vw,380px)] flex-col justify-end overflow-hidden">
@@ -54,7 +54,7 @@ export function Footer() {
                   {contact.email}
                 </a>
               </div>
-              <div className="grid grid-cols-3 gap-5 text-[15px]">
+              <div className="grid grid-flow-col auto-cols-fr gap-5 text-[15px]">
                 {footer.columns.map((column) => (
                   <div key={column.title}>
                     <h3 className="mb-3.5 text-xs leading-[1.55] font-medium tracking-[.04em] uppercase opacity-80">

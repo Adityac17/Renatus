@@ -15,11 +15,15 @@ Add `?night` or `?day` to the address to preview the two heroes.
 
 ```
 src/
-  content/site.ts        every word, price, link and the brand name
+  content/site.ts        every price, link, the brand name and the home page copy
+  content/service-pages.ts  copy for the four service pages
+  content/chat.ts        what the intern chat says, and how it picks an answer
   app/
     layout.tsx           fonts, metadata, smooth scroll, loader
-    page.tsx             the section order
-    actions.ts           newsletter sign-up (runs on the server)
+    page.tsx             the home page's section order
+    services/            one small page file per service; an unknown address is a real 404
+    opengraph-image.tsx  the picture shown when a link is shared
+    actions.ts           contact form (runs on the server)
     robots.ts, sitemap.ts, icon.svg
     globals.css          design tokens, then imports src/styles
   components/
@@ -27,7 +31,7 @@ src/
     sections/            one file or folder per section
     motion/              reusable behaviour: Marquee, FillHeading, RevealGroup, ScrambleText, SmoothScroll
     ui/                  Badge, ButtonLink, Roll, Wordmark
-    art/                 code-drawn posters, stickers and avatar
+    art/                 code-drawn project art, stickers and avatar
   lib/                   GSAP setup, loader signal, night mode, SEO settings
   styles/                CSS for the parts utilities can't express well
 ```
@@ -39,7 +43,12 @@ src/
 | Rename the studio | `brand.name` in `content/site.ts`. The face only appears if the name ends in "o"; otherwise edit `ui/Wordmark.tsx`. `app/icon.svg` is separate. |
 | Change prices, services, projects or copy | `content/site.ts` |
 | Point the footer button at a booking page | `contact.bookingUrl` in `content/site.ts` |
-| Link a project card to its case study | `href` on that project in `content/site.ts` |
+| Edit a service page or add its real example | that service in `content/service-pages.ts` |
+| Link a project card to its case study | `href` on that project in `content/site.ts`. Remove `sample: true` once it is real. |
+| Swap in a real work shot | put the picture in `public/work`, then update its line in `workShots` in `content/site.ts` and remove `sample: true` |
+| Change what the chat says | the `answers` list in `content/chat.ts` |
+| Change the contact form's wording or options | `contactForm` in `content/site.ts` |
+| Show social links | add them to `socials` in `content/site.ts` |
 | Add, remove or reorder a section | `app/page.tsx` |
 | Change a colour everywhere | `@theme` in `app/globals.css` |
 
@@ -58,31 +67,38 @@ linked states. Those files sit in Tailwind's `components` layer, so a utility cl
 **Page start.**
 1. A one-line script in `layout.tsx` adds `.js` to the page. The loader is only visible with that class,
    so it can't trap a visitor when JavaScript is off. It also hides itself after 8 seconds if the app fails to load.
-2. `Loader.tsx` plays its timeline and calls `markSiteReady()`.
+   It also adds `.booted`, which skips the loader, if it already played this session or the link points at a section.
+2. `Loader.tsx`, on the home page only, plays for about a second and calls `markSiteReady()`.
 3. `SmoothScroll.tsx` unlocks scrolling and `HeroStage.tsx` types the headline. Both wait through `onSiteReady()`.
 
 **Hero.** It is `position: sticky` inside the `#top` box, so the intro slides over it. `HeroStage.tsx`
 shrinks and dims it on the way, and adds `data-covered` once it is hidden, which pauses its star animations.
 
 **Night mode.** `useNightTime()` returns the visitor's local time from 8pm to 6am and `null` otherwise.
-The server always sends the day headline, and the swap happens behind the loader.
+It adds the stars' moon and a line under the headline. The headline itself never changes, so search engines always read the same one.
 
-**Marquee.** It prints its children twice and slides by half its width. Scroll speed changes the
-animation's `playbackRate`, and scrolling up reverses it.
+**Marquee.** It prints its children twice and slides by half its width. Scrolling raises the animation's
+`playbackRate`, but the direction never changes: the tools strip goes left to right, the work shots right to left.
 
 **Services card.** `useFollower()` moves the card 14% of the remaining distance each frame, tilts it with
 its speed, and stops the loop once it arrives.
 
 **Reduced motion.** Every GSAP effect checks `prefersReducedMotion()` first, and `base.css` switches off CSS animation.
 
-**Newsletter.** The form calls `subscribe()` on the server, which posts to `NEWSLETTER_WEBHOOK_URL`.
-Until that is set, the form tells visitors that nothing was saved. There is no spam protection yet.
+**Intern chat.** `ChatWindow.tsx` keeps the messages and calls `answer()` in `content/chat.ts`. That counts how many
+words of the question match each written answer, times the answer's weight, and the highest score wins. No match means
+it says so and points to the contact address. "Which plan fits me?" starts a two-question flow, remembered in `step`.
+Prices and timelines are read from `site.ts`. It is not an AI and nothing typed leaves the browser. To connect n8n
+later, call it from a server route with a limit per visitor, never from the browser: a webhook address in browser code is public.
+
+**Contact form.** The footer form calls `sendContact()` on the server, which checks the fields and posts
+`{ name, email, purpose, details }` to `CONTACT_WEBHOOK_URL`. Until that is set, the form tells visitors that nothing was sent.
+A hidden field catches simple bots. There is no limit per visitor yet.
 
 ## Before launch
 
-- [ ] Real email, phone and booking link in `content/site.ts`. The site asks search engines not to index it
-      until the `.example` email is replaced.
-- [ ] Real social links, projects, prices and footer line in `content/site.ts`
-- [ ] `NEXT_PUBLIC_SITE_URL` and `NEWSLETTER_WEBHOOK_URL` in your host's settings (see `.env.example`)
-- [ ] A social preview image at `src/app/opengraph-image.png` (1200 x 630)
+- [ ] Real email, phone and booking link in `content/site.ts`
+- [ ] Real social links, projects, prices and footer line in `content/site.ts`, and a check of every answer in `content/service-pages.ts`
+- [ ] `NEXT_PUBLIC_SITE_URL` and `CONTACT_WEBHOOK_URL` in your host's settings (see `.env.example`)
 - [ ] Terms and Privacy pages. The footer names them, but they are plain text.
+- [ ] Last: `SITE_LIVE=true` in your host's settings, then rebuild. Until then search engines are asked not to index the site.

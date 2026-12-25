@@ -6,7 +6,8 @@ import { ButtonLink } from "./ui/ButtonLink";
 import { RollLink } from "./ui/RollLink";
 import { Wordmark } from "./ui/Wordmark";
 
-export function Navbar() {
+/** `solid` keeps the cream bar at the top of the page too, for pages without the dark hero. */
+export function Navbar({ solid: alwaysSolid = false }: { solid?: boolean }) {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -38,7 +39,7 @@ export function Navbar() {
     <nav
       className="nav"
       aria-label="Main"
-      data-solid={solid || undefined}
+      data-solid={alwaysSolid || solid || undefined}
       data-hidden={(hidden && !open) || undefined}
     >
       <div className="wrap nav-in">
@@ -63,7 +64,7 @@ export function Navbar() {
             ))}
           </div>
         </div>
-        <a href="#top" aria-label={`${brand.name} home`} className="contents">
+        <a href={nav.homeHref} aria-label={`${brand.name} home`} className="contents">
           <Wordmark />
         </a>
         <div className="nav-right">
@@ -89,18 +90,18 @@ export function Navbar() {
 
 /** The nav link whose section is crossing the middle of the screen. */
 function useActiveSection() {
-  const [active, setActive] = useState(nav.bar[0].href);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+          if (entry.isIntersecting) setActive(`/#${entry.target.id}`);
         }),
       { rootMargin: "-45% 0px -50% 0px" },
     );
     nav.bar.forEach(({ href }) => {
-      const section = document.querySelector(href);
+      const section = document.getElementById(href.split("#")[1]);
       if (section) observer.observe(section);
     });
     return () => observer.disconnect();

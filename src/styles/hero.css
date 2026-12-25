@@ -35,6 +35,17 @@
   /* Tags are placed against the headline box, so they stay next to the words at any width */
   .hero-title { position: relative; display: inline-block; }
   .hero-title h1 { max-width: 10ch; }
+  /* Out of the flow on wide screens, so it never moves the headline */
+  .hero-night {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 50%;
+    width: max-content;
+    font-size: 16px;
+    font-weight: 500;
+    translate: 50% 0;
+  }
+  .hero-night b { color: var(--color-lime); font-weight: 600; }
   .hero-word {
     display: inline-block;
     margin: -0.1em -0.02em -0.04em;
@@ -218,9 +229,6 @@
     animation: bob 6s ease-in-out infinite;
   }
 
-  @media (min-width: 901px) {
-    .hero[data-night] h1 { max-width: 15ch; }
-  }
   @media (min-width: 901px) and (max-height: 760px) {
     .hero .h1 { font-size: clamp(44px, 9vh, 80px); }
     .hero-in { padding-top: 20px; padding-bottom: 150px; }
@@ -232,6 +240,7 @@
     .hero-title h1 { flex-basis: 100%; }
     .tag { position: relative; inset: auto; margin: 22px 6px 0; }
     .tag svg { display: none; }
+    .hero-night { position: static; flex-basis: 100%; margin-top: 20px; translate: none; }
     .hero-foot { position: static; margin-top: -100px; padding-bottom: 40px; }
     .hero-foot > .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     .hero-blurb { display: none; }

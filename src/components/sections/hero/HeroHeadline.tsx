@@ -4,20 +4,18 @@ import { Fragment } from "react";
 import { hero } from "@/content/site";
 import { useNightTime } from "@/lib/use-night-time";
 
-/** The server always sends the day headline. Night visitors get theirs swapped in behind the loader. */
+/** The headline never changes, so every visitor and crawler gets the same h1. Night visitors get an extra line under it. */
 export function HeroHeadline() {
   const time = useNightTime();
-  const title = time ? hero.night.title : hero.title;
 
   return (
     <>
       <p className="hero-kicker">
-        <b>{time ? `(${time})` : hero.kicker.highlight}</b> {time ? hero.night.kickerText : hero.kicker.text}
+        <b>{hero.kicker.highlight}</b> {hero.kicker.text}
       </p>
       <div className="hero-title">
-        {/* The key remounts the heading when the text changes, so the typing starts from clean letters. */}
-        <h1 key={title} className="h1" aria-label={title}>
-          {title.split(" ").map((word, i) => (
+        <h1 className="h1" aria-label={hero.title}>
+          {hero.title.split(" ").map((word, i) => (
             <Fragment key={i}>
               {i > 0 && " "}
               <span className="hero-word" aria-hidden="true">
@@ -38,6 +36,11 @@ export function HeroHeadline() {
             </svg>
           </span>
         ))}
+        {time && (
+          <p className="hero-night">
+            <b>{time}</b> {hero.nightLine}
+          </p>
+        )}
       </div>
     </>
   );

@@ -22,7 +22,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
       const chars = gsap.utils.toArray<HTMLElement>("[data-hero-char]");
       const footItems = ".hero-foot > .wrap > *";
       gsap.set(chars, { autoAlpha: 0 });
-      gsap.set([".hero-kicker", footItems], { autoAlpha: 0, y: 24 });
+      gsap.set([".hero-kicker", ".hero-night", footItems], { autoAlpha: 0, y: 24 });
       gsap.set(".tag", { scale: 0, autoAlpha: 0 });
 
       const caret = document.createElement("span");
@@ -48,7 +48,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
 
         timeline
           .to(".tag", { scale: 1, autoAlpha: 1, duration: 0.7, ease: "back.out(2.2)", stagger: 0.12 }, at + 0.1)
-          .to(footItems, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" }, at + 0.2)
+          .to([".hero-night", footItems], { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" }, at + 0.2)
           .to(caret, { autoAlpha: 0, duration: 0.4 }, at + 3);
       });
       const cancel = onSiteReady(play);

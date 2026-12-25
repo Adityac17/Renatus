@@ -10,9 +10,9 @@ export const brand = {
   name,
   founder: "Aditya",
   founderRole: "Founder",
-  tagline: "AI automation, websites and lead generation",
+  tagline: "AI Automation Agency for Small Teams",
   description:
-    "AI agents, n8n automations and fast Next.js websites that win you leads while your team gets its evenings back.",
+    "AI agents, n8n automations and fast Next.js websites for small teams. See starting prices and timelines, then book a call.",
 };
 
 export const contact = {
@@ -26,14 +26,18 @@ export const contact = {
 export const contactHref = contact.bookingUrl || `mailto:${contact.email}`;
 export const phoneHref = `tel:${contact.phone.replace(/[^+\d]/g, "")}`;
 
+/** Real profile links only. While this is empty, the footer hides its "Elsewhere" column. */
+export const socials: NavLink[] = [];
+
 export type NavLink = { label: string; href: string };
 
 const links = {
-  home: { label: "Home", href: "#top" },
-  work: { label: "Work", href: "#work" },
-  services: { label: "Services", href: "#services" },
-  pricing: { label: "Pricing", href: "#pricing" },
-  about: { label: "About", href: "#about" },
+  home: { label: "Home", href: "/#top" },
+  work: { label: "Work", href: "/#work" },
+  services: { label: "Services", href: "/#services" },
+  pricing: { label: "Pricing", href: "/#pricing" },
+  about: { label: "About", href: "/#about" },
+  // Every page ends with the footer, so this one never leaves the page.
   contact: { label: "Contact", href: "#contact" },
 } satisfies Record<string, NavLink>;
 
@@ -41,6 +45,8 @@ export const nav = {
   bar: [links.home, links.work, links.services, links.about],
   menu: [links.home, links.work, links.services, links.pricing, links.about, links.contact],
   cta: { label: "Say hello", href: "#contact" },
+  homeHref: links.home.href,
+  pricingHref: links.pricing.href,
 };
 
 export const loader = {
@@ -49,13 +55,10 @@ export const loader = {
 };
 
 export const hero = {
-  kicker: { highlight: "(AI + web)", text: "Automation studio" },
+  kicker: { highlight: "AI automation", text: "and web studio" },
   title: "We build AI that works overtime",
-  /** Shown from 8pm to 6am in the visitor's own time zone. Preview with ?night or ?day. */
-  night: {
-    kickerText: "your time. Agents still on shift.",
-    title: "Your rivals sleep. Our agents don't.",
-  },
+  /** Sits under the headline from 8pm to 6am in the visitor's own time zone. Preview with ?night or ?day. */
+  nightLine: "Your rivals sleep. Our agents don't.",
   tags: ["AI agents", "Next.js sites"],
   flow: ["New lead", "AI qualifies", "CRM updated", "Call booked ✓"],
   flowLabel: "Example workflow: new lead, AI qualifies, CRM updated, call booked",
@@ -73,12 +76,30 @@ export const intro = {
   badge: "Who we are",
   title: `At ${name} we turn copy-paste busywork into quiet automations and slow sites into fast ones, so your team spends its time on customers, not on tabs.`,
   tools: [
-    "Gmail", "Slack", "HubSpot", "Notion", "Shopify",
+    "Gmail", "Slack", "HubSpot", "Notion", "GoHighLevel",
     "WhatsApp", "Google Sheets", "Stripe", "Calendly", "Airtable",
   ],
 };
 
-export const workStrip = ["cup", "parcel", "frame", "sun", "dots", "arches", "waves"] as const;
+export type WorkShot = {
+  name: string;
+  /** A file in public/work, with its real size in pixels. */
+  src: string;
+  width: number;
+  height: number;
+  /** A drawn stand-in. The "Sample pictures" line shows until no shot has this. */
+  sample?: boolean;
+};
+
+/** Keep at least five, so the strip always fills a wide screen. */
+export const workShots: WorkShot[] = [
+  { name: "n8n workflow", src: "/work/n8n-workflow.webp", width: 1260, height: 840, sample: true },
+  { name: "Short clip", src: "/work/short-clip.webp", width: 521, height: 840, sample: true },
+  { name: "Website build", src: "/work/website-build.webp", width: 1176, height: 840, sample: true },
+  { name: "UGC video", src: "/work/ugc-video.webp", width: 521, height: 840, sample: true },
+  { name: "Results dashboard", src: "/work/results-dashboard.webp", width: 1092, height: 840, sample: true },
+  { name: "Chat agent", src: "/work/chat-agent.webp", width: 605, height: 840, sample: true },
+];
 
 export type Project = {
   name: string;
@@ -88,24 +109,29 @@ export type Project = {
   logoItalic?: boolean;
   art: "peach" | "rings" | "soft" | "bolt";
   color: string;
-  /** Set this to the case study page once it exists. */
-  href: string;
+  /** The case study page. Without it the card is not a link. */
+  href?: string;
+  /** Puts a "Sample" label on the card. Remove it once the project is real. */
+  sample?: boolean;
 };
 
 export const work = {
   badge: "Featured work",
   title: ["Less busywork.", `More ${name}.`],
-  allHref: "#work",
+  /** Set this to the page that lists every project. The button is hidden until then. */
+  allHref: "",
   projects: [
-    { name: "Inbox Autopilot", category: "n8n automation", logo: "inbox/pilot", art: "peach", color: "#e4572c", href: "#work" },
-    { name: "Clinic Booking Agent", category: "AI agent", logo: "BookBot", art: "rings", color: "#1d2a5a", href: "#work" },
-    { name: "Lead Engine", category: "Lead generation", logo: "Lead Engine", logoItalic: true, art: "soft", color: "#8a9a3a", href: "#work" },
-    { name: "Clip Factory", category: "Clipping & UGC", logo: "CLIP FACTORY", art: "bolt", color: "#7b2fbe", href: "#work" },
+    { name: "Inbox Autopilot", category: "n8n automation", logo: "inbox/pilot", art: "peach", color: "#e4572c", sample: true },
+    { name: "Clinic Booking Agent", category: "AI agent", logo: "BookBot", art: "rings", color: "#1d2a5a", sample: true },
+    { name: "Lead Engine", category: "Lead generation", logo: "Lead Engine", logoItalic: true, art: "soft", color: "#8a9a3a", sample: true },
+    { name: "Clip Factory", category: "Clipping & UGC", logo: "CLIP FACTORY", art: "bolt", color: "#7b2fbe", sample: true },
   ] satisfies Project[] as Project[],
 };
 
 export type Service = {
   name: string;
+  /** The page address: /services/<slug>. Its copy is in service-pages.ts. */
+  slug: string;
   time: string;
   price: string;
   text: string;
@@ -116,30 +142,32 @@ export type Service = {
   ink: string;
 };
 
+export const serviceHref = (service: Pick<Service, "slug">) => `/services/${service.slug}`;
+
 export const services = {
   badge: "What we do",
-  title: ["The good stuff", "happens here."],
+  title: ["AI, websites and leads.", "All in one place."],
   items: [
     {
-      name: "AI automation", time: "1 to 3 weeks", price: "From $1,200", sticker: "monitor",
+      name: "AI automation", slug: "ai-automation", time: "1 to 3 weeks", price: "From $1,200", sticker: "monitor",
       tone: "#204c39", ink: "#f5eed6",
       text: "n8n workflows and AI agents that take the repetitive work off your team: inboxes, follow-ups, reports and data entry.",
       includes: ["Process audit", "n8n workflows", "AI agents with Claude", "Hand-off and docs"],
     },
     {
-      name: "Website builds", time: "2 to 4 weeks", price: "From $1,800", sticker: "palette",
+      name: "Website builds", slug: "websites", time: "2 to 4 weeks", price: "From $1,800", sticker: "palette",
       tone: "#e4572c", ink: "#f5eed6",
       text: "Fast Next.js and Supabase sites and web apps, with the kind of motion that makes people stay a little longer.",
       includes: ["Design in Figma", "Next.js build", "Supabase backend", "Launch and hosting"],
     },
     {
-      name: "Lead generation", time: "Ongoing", price: "From $900 / month", sticker: "megaphone",
+      name: "Lead generation", slug: "lead-generation", time: "Ongoing", price: "From $900 / month", sticker: "megaphone",
       tone: "#f4d64a", ink: "#03200c",
       text: "Targeted lead lists and automated outreach so your calendar fills without cold-calling all day.",
       includes: ["Ideal customer list", "Enrichment", "Automated outreach", "Weekly report"],
     },
     {
-      name: "Clipping & UGC", time: "Ongoing", price: "From $700 / month", sticker: "film",
+      name: "Clipping & UGC", slug: "clipping-ugc", time: "Ongoing", price: "From $700 / month", sticker: "film",
       tone: "#03200c", ink: "#f5eed6",
       text: "Short clips cut from your long videos, plus UGC-style content that feels native to each platform.",
       includes: ["Clip selection", "Captions and edits", "UGC scripts", "Posting schedule"],
@@ -160,6 +188,7 @@ export type Plan = {
 export const pricing = {
   badge: "Simple pricing",
   title: ["Honest prices,", "no plot twists."],
+  note: "Plans put the pieces together for you. Need just one service? See prices for",
   plans: [
     {
       name: "The Spark", price: "$1,200", timeline: "3 weeks", revisions: "2 rounds",
@@ -187,7 +216,7 @@ export const about = {
   title: ["A bit about me"],
   lead: `I'm ${brand.founder}, a college student and developer who builds AI automations, agents and full-stack web apps.`,
   paragraphs: [
-    "I run an agency that covers AI automation, websites, lead generation and clipping and UGC content, so one team can take a business from first click to booked call.",
+    `${name} is an AI automation and web studio. It also covers lead generation, clipping and UGC content, so one team can take a business from first click to booked call.`,
     "I like shipping fast, honest numbers and systems that keep working after I hand them over.",
   ],
   stats: [
@@ -206,19 +235,18 @@ export const footer = {
   pitch: "Tired of doing the same task twenty times a week? Tell us what eats your day and we will automate it.",
   columns: [
     { title: "Quick links", links: [links.home, links.work, links.pricing, links.about] },
-    {
-      title: "Studio",
-      links: [links.services, { label: "Projects", href: "#work" }, { label: "About me", href: "#about" }],
-    },
-    {
-      // PLACEHOLDERS: point these at the real profiles.
-      title: "Elsewhere",
-      links: [
-        { label: "Instagram", href: "https://www.instagram.com/" },
-        { label: "LinkedIn", href: "https://www.linkedin.com/" },
-        { label: "Dribbble", href: "https://dribbble.com/" },
-      ],
-    },
+    { title: "Services", links: services.items.map((item) => ({ label: item.name, href: serviceHref(item) })) },
+    ...(socials.length ? [{ title: "Elsewhere", links: socials }] : []),
   ],
   legal: `© 2026 ${name}. Sample brand and content for a layout study.`,
+};
+
+/** The form in the footer. Each message carries one of these purposes. */
+export const contactForm = {
+  title: "Contact me",
+  purposeLabel: "What's it about?",
+  purposes: [...services.items.map((service) => service.name), "Something else"],
+  detailsLabel: "Anything I should know?",
+  detailsPlaceholder: "What eats most of your week?",
+  submit: "Send message",
 };
